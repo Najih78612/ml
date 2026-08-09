@@ -1,0 +1,24 @@
+[project]
+name = "img-classifier-backend"
+version = "1.0.0"
+description = "FastAPI backend for the interactive car image classifier"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = [
+    # config.py must set the cuDNN flag before other imports run, so its imports
+    # are deliberately not at the top of the file (Constitution Principle III).
+    "E402",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+
+[tool.ruff.format]
+quote-style = "double"

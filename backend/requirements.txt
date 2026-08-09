@@ -1,0 +1,36 @@
+# Backend dependencies for the img_classifier web application.
+#
+# CONSTITUTION PRINCIPLE III (NON-NEGOTIABLE):
+# torch and torchvision are pinned to the +cu128 builds. Do NOT change or upgrade
+# them. This exact combination, together with torch.backends.cudnn.enabled = False
+# (see backend/src/core/config.py), is the only configuration verified stable on
+# this GPU/driver stack. Deviating reintroduces intermittent CUDA faults:
+# "illegal memory access", "misaligned address", "CUDNN_STATUS_EXECUTION_FAILED".
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128
+# Install the two pins above from: https://download.pytorch.org/whl/cu128
+
+# Web framework
+fastapi==0.128.0
+uvicorn==0.40.0
+python-multipart==0.0.32
+
+# Data / persistence
+SQLAlchemy==2.0.41
+PyMySQL==1.2.0
+alembic==1.19.1
+pydantic==2.11.7
+pydantic-settings==2.10.1
+
+# Object storage
+minio==7.2.20
+
+# Imaging
+pillow==11.3.0
+
+# Model helper used by the existing training pipeline
+gurulearn
+
+# Testing
+pytest==9.1.1
+httpx==0.28.1
